@@ -32,3 +32,6 @@
 #
 # Tulis jawabanmu di bawah ini.
 
+import numpy as np
+
+# 1. Matriks data seluruh fitur

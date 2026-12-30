@@ -31,3 +31,54 @@
 #
 # Tulis jawabanmu di bawah ini.
 
+import numpy as np
+
+def predict(x,w,b):
+    return x @ w + b
+
+def status_predict(result):
+    if result <= 200:
+        return "Healthy"
+    elif result <= 400:
+        return "Warning"
+    else:
+        return "Critical"
+
+features = np.array(
+    [250,75,60,8,85]
+)
+
+weight = np.array(
+    [0.8,1.5,0.6,12,-1.2]
+)
+
+bias = 40
+
+# 1. Kondisi awal
+predict_1 = predict(features,weight,bias)
+print(f"Prediksi pada kondisi awal : {predict_1}")
+
+# 2. Status performa server
+print(f"Status prediksi 1 : {status_predict(predict_1)}\n")
+
+# 3. Prediksi ulang
+features_2 = np.array(
+    [250,75,60,4,95]
+)
+
+predict_2 = predict(features_2,weight,bias)
+print(f"Prediksi pada kondisi kedua : {predict_2}")
+
+print(f"Status prediksi 2 : {status_predict(predict_2)}\n")
+
+# 4. Persentase penurunan waktu respons
+down_percentage = (predict_1 - predict_2)/predict_1 * 100
+print(f"Persentase penurunan : {down_percentage:.2f}%\n")
+
+# 5. Identifikasi fitur dengan kontribusi positif terbesar
+feature_names = np.array(["Paralel User", "CPU Usage", "Memory Usage", "Query Request", "Cache Hit Rate"])
+contributions = features * weight
+
+idx = np.argmax(contributions)
+print(f"Kontribusi positif terbesar: {feature_names[idx]} (index {idx}) = {contributions[idx]} ms")
+
